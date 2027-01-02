@@ -92,9 +92,11 @@ DEVICES = {
     ),
     "rocm": "AMD GPU (ROCm)",
     "rocm:gfx942": "AMD Instinct MI300X or MI325X (gfx942)",
+    "rocm:gfx950": "AMD Instinct MI350 series (gfx950)",
     "cuda": "NVIDIA GPU (CUDA)",
     "cuda:sm_89": "NVIDIA Ada (sm_89)",
     "cuda:sm_90": "NVIDIA Hopper (sm_90)",
+    "cuda:sm_121": "NVIDIA GB10 (sm_121)",
     "npu": "Ascend NPU",
     "npu:Ascend950DT": "Ascend 950DT",
 }

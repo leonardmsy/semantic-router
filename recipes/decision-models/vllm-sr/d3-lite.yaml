@@ -13,13 +13,13 @@ meta:
   description: A small Decision 3.0 model for questions about text, images and video, and the base that vela3-lite's adapters
     were trained on.
   date_added: '2026-10-10'
-  date_updated: '2026-12-21'
+  date_updated: '2026-12-27'
   tasks:
   - decision
   hardware:
     cpu: verified
     amd: verified
-    nvidia: unverified
+    nvidia: verified
 model:
   model_id: vllm-sr/d3-lite
   family: decision-3
@@ -41,12 +41,15 @@ serving:
     replicas: true
     validated_on:
     - mi325x
+    - mi350x
   nvidia:
     args:
     - --platform
     - cuda
     device: cuda:0
     replicas: true
+    validated_on:
+    - dgx_spark_gb10
 variants:
   default:
     precision: bf16
@@ -58,3 +61,13 @@ records:
   hardware:
   - cpu
   - mi325x
+- source: src/model-runtime/docs/records/d3-gb10.md
+  platforms:
+  - nvidia
+  hardware:
+  - dgx_spark_gb10
+- source: src/model-runtime/docs/records/rocm-mi350x-golden-answers.md
+  platforms:
+  - amd
+  hardware:
+  - mi350x

@@ -751,14 +751,14 @@ FLA_KERNELS = {
 @pytest.mark.parametrize("model", DECISION3_MODELS, ids=lambda model: model.repo_id)
 def test_every_model_records_goldens_and_kernel_choices(model):
     expected = {*CPU_REFERENCES, "rocm"}
-    devices = {"rocm:gfx942"}
+    devices = {"rocm:gfx942", "rocm:gfx950"}
     bf16 = {
         "cpu:x86_64:avx512:bf16_native:amd",
         "cpu:x86_64:avx512:bf16_native:amd:zentorch",
         "cpu:x86_64:avx2:bf16_emulated",
     }
     if model.repo_id == "vllm-sr/d3.1-nano":
-        expected, bf16 = {"cpu", "rocm:gfx942"}, set()
+        expected, bf16 = {"cpu", "rocm:gfx942", "rocm:gfx950"}, set()
     elif model.repo_id == "vllm-sr/d3-edge":
         expected.add("cuda:sm_89")
         devices.add("cuda:sm_89")
@@ -766,6 +766,14 @@ def test_every_model_records_goldens_and_kernel_choices(model):
         expected.add("rocm:gfx942")
     elif model.repo_id == "vllm-sr/d3-mini":
         expected.update({"npu", "npu:Ascend950DT"})
+    if model.repo_id in {
+        "vllm-sr/d3-lite",
+        "vllm-sr/d3-mini",
+        "vllm-sr/d3-flash",
+        "vllm-sr/d3-nano",
+        "vllm-sr/d3.1-nano",
+    }:
+        expected.add("cuda:sm_121")
     assert set(model.golden_answers) == expected
     for answers in model.golden_answers.values():
         assert set(answers) == {
